@@ -1,10 +1,16 @@
 import React from 'react';
+import '@fontsource/oswald/cyrillic-700.css';
+import '@fontsource/oswald/latin-700.css';
+import '@fontsource/manrope/cyrillic-400.css';
+import '@fontsource/manrope/cyrillic-700.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-700.css';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, interpolate, useCurrentFrame, Easing} from 'remotion';
 
 const C = {ink:'#11131B', paper:'#F4F1E9', white:'#FFFFFF', orange:'#C87835', muted:'#77736D', line:'#D8D2C7'};
 const ease = Easing.bezier(0.16,1,0.3,1);
 const baseFont = 'Manrope, Arial, sans-serif';
-const displayFont = 'Anton, Impact, sans-serif';
+const displayFont = 'Oswald, Impact, sans-serif';
 
 const FadeUp: React.FC<{children:React.ReactNode; delay?:number; style?:React.CSSProperties}> = ({children,delay=0,style}) => {
   const f=useCurrentFrame()-delay;
