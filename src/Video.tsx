@@ -1,3 +1,7 @@
+import '@fontsource/manrope/800.css';
+import '@fontsource/oswald/700.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame} from 'remotion';
 
@@ -78,10 +82,6 @@ export const BenchmarkVideo:React.FC=()=> <AbsoluteFill>
 
 
 // Local font specimens: bundled with npm dependencies for deterministic cloud rendering.
-import '@fontsource/manrope/800.css';
-import '@fontsource/oswald/700.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/ibm-plex-mono/500.css';
 
 const FontSpecimen: React.FC<{
   name: string;
