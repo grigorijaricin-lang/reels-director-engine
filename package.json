@@ -6,14 +6,17 @@
     "studio": "remotion studio src/index.ts",
     "render:remotion": "remotion render src/index.ts Benchmark out/remotion-benchmark.mp4",
     "render:hyperframes": "hyperframes render -c ./hyperframes/index.html -o ./out/hyperframes-benchmark.mp4",
-    "lint:hyperframes": "hyperframes lint ./hyperframes/index.html --json"
+    "lint:hyperframes": "hyperframes lint ./hyperframes/index.html --json",
+    "render:reference": "remotion render src/index.ts ReferenceRebuild out/reference-rebuild-01.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
     "remotion": "4.0.548",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "hyperframes": "latest"
+    "hyperframes": "latest",
+    "@fontsource/oswald": "^5.2.6",
+    "@fontsource/manrope": "^5.2.6"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
