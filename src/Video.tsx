@@ -75,3 +75,87 @@ export const BenchmarkVideo:React.FC=()=> <AbsoluteFill>
  <Sequence from={150} durationInFrames={75}><Scene3/></Sequence>
  <Sequence from={225} durationInFrames={75}><Scene4/></Sequence>
 </AbsoluteFill>;
+
+
+// Local font specimens: bundled with npm dependencies for deterministic cloud rendering.
+import '@fontsource/manrope/800.css';
+import '@fontsource/oswald/700.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/ibm-plex-mono/500.css';
+
+const FontSpecimen: React.FC<{
+  name: string;
+  role: string;
+  family: string;
+  sample: string;
+  frame: number;
+  accent?: string;
+}> = ({name, role, family, sample, frame, accent = lime}) => {
+  const f = useCurrentFrame();
+  const local = Math.max(0, f - frame);
+  const y = interpolate(local, [0, 18], [54, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: ease,
+  });
+  const opacity = interpolate(local, [0, 12], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  return (
+    <div style={{
+      opacity,
+      transform: `translateY(${y}px)`,
+      border: '1px solid #343B4B',
+      borderRadius: 22,
+      background: '#111722',
+      padding: '25px 30px',
+      marginBottom: 18,
+    }}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+        <div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 22, color: accent, letterSpacing: '.08em'}}>{name}</div>
+        <div style={{fontFamily: 'IBM Plex Mono', fontSize: 16, color: muted}}>{role}</div>
+      </div>
+      <div style={{
+        fontFamily: family,
+        fontWeight: 700,
+        fontSize: 58,
+        lineHeight: 1.12,
+        letterSpacing: '-.035em',
+        color: fg,
+        marginTop: 22,
+      }}>{sample}</div>
+    </div>
+  );
+};
+
+export const TypographyTest: React.FC = () => {
+  const f = useCurrentFrame();
+  const pulse = interpolate(f, [0, 30, 60], [0.72, 1, 0.72], {
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.sin),
+  });
+  return (
+    <AbsoluteFill style={{background: bg, color: fg, padding: '72px 64px', fontFamily: 'Inter'}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+        <div style={{fontFamily: 'IBM Plex Mono', fontSize: 19, color: lime, letterSpacing: '.12em'}}>REELS DIRECTOR / TYPE LAB</div>
+        <div style={{fontFamily: 'IBM Plex Mono', fontSize: 17, color: muted}}>01—04</div>
+      </div>
+      <div style={{marginTop: 54, marginBottom: 34}}>
+        <div style={{fontFamily: 'Manrope', fontWeight: 800, fontSize: 76, lineHeight: .98, letterSpacing: '-.065em'}}>ШРИФТ — ЭТО</div>
+        <div style={{fontFamily: 'Manrope', fontWeight: 800, fontSize: 76, lineHeight: .98, letterSpacing: '-.065em', color: lime}}>ХАРАКТЕР.</div>
+        <div style={{fontFamily: 'Inter', fontSize: 24, color: muted, marginTop: 20}}>Сравниваем кириллицу, плотность и читаемость.</div>
+      </div>
+      <FontSpecimen name="MANROPE EXTRA BOLD" role="DISPLAY" family="Manrope" sample="СМЫСЛ В КАЖДОМ КАДРЕ" frame={8}/>
+      <FontSpecimen name="OSWALD BOLD" role="CONDENSED" family="Oswald" sample="СМЫСЛ В КАЖДОМ КАДРЕ" frame={20} accent="#FF5C48"/>
+      <FontSpecimen name="INTER SEMIBOLD" role="SUBTITLES" family="Inter" sample="Смысл в каждом кадре" frame={32} accent="#8CB7FF"/>
+      <FontSpecimen name="IBM PLEX MONO" role="TECHNICAL" family="IBM Plex Mono" sample="КАДР 030 / 00:01.00" frame={44} accent="#C7A6FF"/>
+      <div style={{marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+        <div style={{fontFamily: 'IBM Plex Mono', fontSize: 16, color: muted}}>1080 × 1920 / 30 FPS</div>
+        <div style={{width: 170, height: 7, borderRadius: 8, background: '#303747', overflow: 'hidden'}}>
+          <div style={{width: `${pulse * 100}%`, height: '100%', background: lime}}/>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
