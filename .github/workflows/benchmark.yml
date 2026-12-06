@@ -26,8 +26,10 @@ jobs:
         run: npx remotion browser ensure
       - name: Diagnose HyperFrames
         run: npx hyperframes doctor
-      - name: Render Remotion
+      - name: Render Remotion benchmark
         run: npm run render:remotion
+      - name: Render typography specimen
+        run: npm run render:typography
       - name: Lint HyperFrames composition
         run: npm run lint:hyperframes
       - name: Render HyperFrames
