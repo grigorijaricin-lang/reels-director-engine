@@ -1,0 +1,23 @@
+{
+  "name": "reels-director-engine",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:remotion": "remotion render src/index.ts Benchmark out/remotion-benchmark.mp4",
+    "render:hyperframes": "hyperframes render -c ./hyperframes/index.html -o ./out/hyperframes-benchmark.mp4",
+    "lint:hyperframes": "hyperframes lint ./hyperframes/index.html --json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "remotion": "4.0.548",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "hyperframes": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}
