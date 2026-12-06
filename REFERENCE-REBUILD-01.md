@@ -1,29 +1,28 @@
 # REFERENCE REBUILD 01
 
-This branch adds a first Remotion composition based on the user's 35.9-second Instagram screen recording.
+A five-scene Remotion edit based on the user's own 33.53-second talking-head source clip and the approved editorial reference direction.
 
 ## Source footage
-The original talking-head clip is intentionally not committed to this public repository.
-Place the approved source video at:
-
-`public/source.mp4`
-
-The composition references it through Remotion's `staticFile('source.mp4')`.
+The private source video is intentionally not committed to this public repository.
+For a render, place the source at `public/source.mp4` in the private render workspace.
 
 ## Render
 ```bash
 npm install
 npm run render:reference
 ```
-
 Output: `out/reference-rebuild-01.mp4`
 
-## Composition
-- 1080 × 1920, 30 fps, 33.5 seconds
-- Five editorial scenes: talking-head opener, paper/circular portrait, product-card layout, dark talking-head composite, closing checklist
-- Oswald display typography and Manrope supporting typography, with Cyrillic font files
-- Source footage remains a separate video layer so it can be reframed and reused in circular masks
-- Graphic backgrounds, cards, labels and progress elements are independent layers
+## Current edit
+- 1080 × 1920, 30 fps, 31.2 seconds (last CapCut slate excluded)
+- Five scenes: kinetic opener; split-screen/circular portrait; editorial promise cards; dark split-screen statement; final decision frame
+- Source audio retained as the continuous audio bed
+- Captions timed from the verified Descript SRT transcript
+- Oswald display and Manrope supporting fonts with Cyrillic support
+- Lime accent system, editorial paper/ink palette, animated cards and progress indicators
 
-## Important
-This is a first structural recreation, not a frame-perfect clone. The source recording includes Instagram UI and compression; exact original animation curves, source assets, and audio mix cannot be recovered from a screen recording. Background removal is not included in this first pass and requires a separate segmentation/preprocessing step.
+## Current limitations
+- The source file is not in this public repository; no rendered MP4 can be produced from CI until it is provided to a private rendering workspace.
+- Background removal is not implemented. Split-screen layouts, crops, graphic panels and circular portrait masks are implemented as overlays; the original wall remains visible in footage crops.
+- Music and custom sound effects are not yet mixed. The original speech audio is retained.
+- This is a designed first pass, not a frame-accurate reproduction of the Instagram screen recording. The reference is used as visual direction rather than copied as a template.
