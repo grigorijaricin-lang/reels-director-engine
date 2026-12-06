@@ -1,0 +1,42 @@
+name: REELS DIRECTOR A-B Benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: Prepare Remotion browser
+        run: npx remotion browser ensure
+      - name: Diagnose HyperFrames
+        run: npx hyperframes doctor
+      - name: Render Remotion
+        run: npm run render:remotion
+      - name: Lint HyperFrames composition
+        run: npm run lint:hyperframes
+      - name: Render HyperFrames
+        run: npm run render:hyperframes
+      - name: Upload MP4 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-director-ab-benchmark
+          path: out/*.mp4
+          if-no-files-found: error
+          retention-days: 7
