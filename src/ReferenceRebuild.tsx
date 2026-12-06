@@ -5,110 +5,154 @@ import '@fontsource/manrope/cyrillic-400.css';
 import '@fontsource/manrope/cyrillic-700.css';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
-import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, interpolate, useCurrentFrame, Easing} from 'remotion';
+import {
+  AbsoluteFill, OffthreadVideo, Sequence, staticFile, interpolate,
+  useCurrentFrame, Easing,
+} from 'remotion';
 
-const C = {ink:'#11131B', paper:'#F4F1E9', white:'#FFFFFF', orange:'#C87835', muted:'#77736D', line:'#D8D2C7'};
-const ease = Easing.bezier(0.16,1,0.3,1);
-const baseFont = 'Manrope, Arial, sans-serif';
-const displayFont = 'Oswald, Impact, sans-serif';
+const C = {ink:'#0B0D14', paper:'#F1EEE7', white:'#FFFFFF', lime:'#C8FF35', muted:'#A7A7A3', line:'#D5D0C6'};
+const display = 'Oswald, Impact, sans-serif';
+const body = 'Manrope, Arial, sans-serif';
+const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
-const FadeUp: React.FC<{children:React.ReactNode; delay?:number; style?:React.CSSProperties}> = ({children,delay=0,style}) => {
-  const f=useCurrentFrame()-delay;
-  const y=interpolate(f,[0,18],[42,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:ease});
-  const opacity=interpolate(f,[0,12],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  return <div style={{opacity,transform:`translateY(${y}px)`,...style}}>{children}</div>;
-};
-
-const VideoLayer: React.FC<{start:number;end:number;style?:React.CSSProperties; muted?:boolean}> = ({start,end,style,muted=true}) => (
-  <OffthreadVideo src={staticFile('source.mp4')} startFrom={start} endAt={end} loop muted={muted} style={{width:'100%',height:'100%',objectFit:'cover',...style}} />
+const Video: React.FC<{from?:number; muted?:boolean; style?:React.CSSProperties; position?:string}> = ({from=0,muted=true,style,position='50% 50%'}) => (
+  <OffthreadVideo
+    src={staticFile('source.mp4')}
+    startFrom={from}
+    endAt={936}
+    muted={muted}
+    loop
+    style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:position,...style}}
+  />
 );
 
-const TopTag:React.FC<{text:string;dark?:boolean}> = ({text,dark=false}) => <div style={{position:'absolute',top:64,left:64,right:64,height:66,borderRadius:12,background:dark?C.ink:C.white,color:dark?C.white:C.ink,border:'1px solid '+(dark?'#777':'#252525'),display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 24px',fontFamily:baseFont,fontWeight:900,fontSize:23,letterSpacing:'.06em',zIndex:5}}><span>{text}</span><span style={{color:C.orange}}>REELS / 01</span></div>;
-
-const Scene01:React.FC=()=> {
- const f=useCurrentFrame();
- const scale=interpolate(f,[0,30],[1.04,1],{extrapolateRight:'clamp'});
- return <AbsoluteFill style={{background:C.ink}}>
-   <VideoLayer start={0} end={105} style={{transform:`scale(${scale})`}}/>
-   <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.42))'}}/>
-   <TopTag text="ЛИЧНЫЙ БЛОГ" dark/>
-   <FadeUp delay={6} style={{position:'absolute',top:300,left:55,right:55,color:C.white,fontFamily:displayFont,fontSize:100,lineHeight:.92,textTransform:'uppercase',textShadow:'0 4px 20px #0008'}}>
-    ПЕРВОЕ ВИДЕО<br/><span style={{color:C.orange}}>МОЕГО БЛОГА</span>
-   </FadeUp>
-   <div style={{position:'absolute',bottom:105,left:64,right:64,height:5,background:'#FFFFFF66'}}><div style={{height:5,width:`${Math.min(100,f/105*100)}%`,background:C.orange}}/></div>
- </AbsoluteFill>;
-};
-
-const CirclePortrait:React.FC<{from:number; size:number; grayscale?:boolean; style?:React.CSSProperties}> = ({from,size,grayscale=false,style}) => (
- <div style={{width:size,height:size,borderRadius:'50%',overflow:'hidden',border:`8px solid ${C.orange}`,background:C.paper,boxShadow:'0 14px 40px #0002',...style}}>
-   <VideoLayer start={from} end={from+150} style={{objectPosition:'50% 24%',filter:grayscale?'grayscale(1) contrast(1.05)':'none'}}/>
- </div>
+const Label:React.FC<{children:React.ReactNode; dark?:boolean}> = ({children,dark=false}) => (
+  <div style={{height:58,padding:'0 22px',borderRadius:9,background:dark?C.ink:C.white,color:dark?C.white:C.ink,border:'1px solid '+(dark?'#555A65':'#C9C4BA'),display:'flex',alignItems:'center',justifyContent:'space-between',fontFamily:body,fontWeight:800,fontSize:19,letterSpacing:'.08em'}}>
+    <span>{children}</span><span style={{color:C.lime}}>RD / 01</span>
+  </div>
 );
 
-const Scene02:React.FC=()=> {
+const Caption:React.FC<{text:string;accent?:string}> = ({text,accent}) => {
+  const f=useCurrentFrame();
+  const y=interpolate(f,[0,10],[24,0],{extrapolateRight:'clamp',easing:ease});
+  return <div style={{position:'absolute',left:58,right:58,bottom:112,display:'flex',justifyContent:'center',zIndex:20,opacity:interpolate(f,[0,5],[0,1],{extrapolateRight:'clamp'}),transform:`translateY(${y}px)`}}>
+    <div style={{background:'rgba(8,10,15,.88)',border:'1px solid rgba(255,255,255,.2)',borderRadius:12,padding:'17px 25px',fontFamily:body,fontWeight:800,fontSize:32,lineHeight:1.18,color:C.white,textAlign:'center',boxShadow:'0 10px 32px #0005'}}>
+      {text.split(accent||'\\u0000').map((part,i)=><React.Fragment key={i}>{i>0&&accent?<span style={{color:C.lime}}>{accent}</span>:null}{part}</React.Fragment>)}
+    </div>
+  </div>;
+};
+
+const Scene01:React.FC=()=>{
  const f=useCurrentFrame();
- return <AbsoluteFill style={{background:C.paper,color:C.ink,fontFamily:baseFont,overflow:'hidden'}}>
-   <div style={{position:'absolute',inset:0,backgroundImage:'radial-gradient(#B8B0A3 0.7px, transparent .7px)',backgroundSize:'14px 14px',opacity:.25}}/>
-   <TopTag text="ПЕРВЫЙ ШАГ"/>
-   <FadeUp delay={4} style={{position:'absolute',top:250,left:60,right:60,fontFamily:displayFont,fontSize:86,lineHeight:.95}}>
-    НЕ ДЛЯ ОХВАТОВ.<br/><span style={{color:C.orange}}>ДЛЯ СЕБЯ.</span>
-   </FadeUp>
-   <div style={{position:'absolute',right:88,bottom:260,transform:`scale(${interpolate(f,[0,22],[.82,1],{extrapolateRight:'clamp',easing:ease})})`}}>
-    <CirclePortrait from={105} size={500} grayscale/>
+ const slide=interpolate(f,[0,20],[90,0],{extrapolateRight:'clamp',easing:ease});
+ return <AbsoluteFill style={{overflow:'hidden'}}>
+   <Video muted position="50% 42%"/>
+   <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(5,7,12,.72) 0%,rgba(5,7,12,.05) 42%,rgba(5,7,12,.7) 100%)'}}/>
+   <div style={{position:'absolute',top:64,left:52,right:52}}><Label dark>ПЕРВЫЙ ЭПИЗОД · ЛИЧНЫЙ БЛОГ</Label></div>
+   <div style={{position:'absolute',top:255,left:55,right:40,transform:`translateX(${slide}px)`}}>
+    <div style={{fontFamily:display,fontSize:106,lineHeight:.88,color:C.white,textShadow:'0 5px 25px #0008'}}>ПЕРВОЕ<br/><span style={{color:C.lime}}>ВИДЕО</span></div>
+    <div style={{marginTop:16,fontFamily:body,fontSize:24,fontWeight:800,letterSpacing:'.08em',color:C.white}}>МОЕГО ЛИЧНОГО БЛОГА</div>
    </div>
-   <div style={{position:'absolute',left:65,bottom:180,width:430,fontSize:25,fontWeight:800,letterSpacing:'.08em',color:C.muted}}>НАЧИНАЕМ С ЧИСТОГО ЛИСТА</div>
+   <div style={{position:'absolute',left:56,right:56,bottom:70,height:5,background:'#FFFFFF55'}}><div style={{height:5,width:`${Math.min(100,f/186*100)}%`,background:C.lime}}/></div>
  </AbsoluteFill>;
 };
 
-const ProductCard:React.FC<{n:string;title:string;sub:string;left:number;top:number;delay:number}> = ({n,title,sub,left,top,delay})=>{
- const f=useCurrentFrame()-delay; const y=interpolate(f,[0,18],[80,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:ease});
- return <div style={{position:'absolute',left,top,width:390,height:490,background:C.white,border:'1px solid '+C.line,borderRadius:14,boxShadow:'0 16px 38px #211b1414',padding:28,transform:`translateY(${y}px)`,opacity:interpolate(f,[0,10],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}>
-  <div style={{fontSize:20,fontWeight:900,color:C.orange}}>{n}</div>
-  <div style={{height:245,marginTop:18,background:'#F1EEE7',borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',fontSize:110,color:C.ink}}>{n==='01'?'✦':n==='02'?'▤':'◉'}</div>
-  <div style={{fontFamily:displayFont,fontSize:42,marginTop:24,lineHeight:.95}}>{title}</div>
-  <div style={{fontSize:19,color:C.muted,marginTop:12}}>{sub}</div>
+const Scene02:React.FC=()=>{
+ const f=useCurrentFrame();
+ const scale=interpolate(f,[0,18],[.78,1],{extrapolateRight:'clamp',easing:ease});
+ return <AbsoluteFill style={{background:C.ink,overflow:'hidden'}}>
+   <div style={{position:'absolute',inset:0,width:'56%'}}><Video muted from={190} position="50% 42%"/></div>
+   <div style={{position:'absolute',top:0,right:0,bottom:0,width:'44%',background:C.ink,borderLeft:`5px solid ${C.lime}`}}/>
+   <div style={{position:'absolute',top:64,left:48,right:48}}><Label dark>МОТИВ / 01</Label></div>
+   <div style={{position:'absolute',top:270,left:52,width:'48%',fontFamily:display,fontSize:68,lineHeight:.94,color:C.white}}>НЕ ДЛЯ<br/>ОХВАТОВ.</div>
+   <div style={{position:'absolute',top:455,left:52,width:'48%',fontFamily:display,fontSize:82,lineHeight:.9,color:C.lime}}>ДЛЯ СЕБЯ.</div>
+   <div style={{position:'absolute',right:48,top:570,width:400,height:400,borderRadius:'50%',overflow:'hidden',border:`9px solid ${C.lime}`,transform:`scale(${scale})`,boxShadow:'0 0 0 14px #C8FF3522'}}>
+     <Video muted from={205} position="50% 38%"/>
+   </div>
+   <div style={{position:'absolute',left:54,bottom:75,fontFamily:body,fontSize:19,fontWeight:800,color:'#C4C5C8',letterSpacing:'.08em'}}>БОЛЬШЕ ДЛЯ СЕБЯ, ЧЕМ ДЛЯ ТЕБЯ</div>
+ </AbsoluteFill>;
+};
+
+const Scene03:React.FC=()=>{
+ const f=useCurrentFrame();
+ const cards=[{n:'01',t:'СЕБЕ',s:'Обещание, которое пора выполнить'},{n:'02',t:'ТЕБЕ',s:'Честно показать путь'},{n:'03',t:'ДЕЙСТВИЕ',s:'Перестать откладывать'}];
+ return <AbsoluteFill style={{background:C.paper,color:C.ink,overflow:'hidden'}}>
+   <div style={{position:'absolute',left:0,top:0,bottom:0,width:'43%',overflow:'hidden'}}><Video muted from={315} position="50% 40%"/></div>
+   <div style={{position:'absolute',left:'43%',top:0,bottom:0,right:0,background:C.paper}}/>
+   <div style={{position:'absolute',top:62,left:52,right:52}}><Label>ОБЕЩАНИЕ</Label></div>
+   <div style={{position:'absolute',top:250,left:'47%',right:38,fontFamily:display,fontSize:70,lineHeight:.9}}>ПОРА<br/><span style={{color:'#789B00'}}>МЕНЯТЬ</span><br/>ПРАВИЛА.</div>
+   <div style={{position:'absolute',left:'47%',right:36,top:560}}>
+    {cards.map((c,i)=>{
+      const p=interpolate(f,[i*8,i*8+16],[70,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:ease});
+      const op=interpolate(f,[i*8,i*8+10],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+      return <div key={c.n} style={{opacity:op,transform:`translateY(${p}px)`,height:180,marginBottom:18,padding:'20px 22px',background:C.white,border:'1px solid '+C.line,borderRadius:12,boxShadow:'0 12px 30px #17171712'}}>
+       <div style={{fontFamily:body,fontSize:17,fontWeight:900,color:'#789B00'}}>{c.n}</div>
+       <div style={{fontFamily:display,fontSize:44,lineHeight:1,marginTop:8}}>{c.t}</div>
+       <div style={{fontFamily:body,fontSize:17,color:'#666',marginTop:8}}>{c.s}</div>
+      </div>;
+    })}
+   </div>
+ </AbsoluteFill>;
+};
+
+const Scene04:React.FC=()=>{
+ const f=useCurrentFrame();
+ const x=interpolate(f,[0,20],[100,0],{extrapolateRight:'clamp',easing:ease});
+ return <AbsoluteFill style={{background:C.ink,overflow:'hidden'}}>
+   <div style={{position:'absolute',inset:0,width:'58%'}}><Video muted from={555} position="50% 40%"/></div>
+   <div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,transparent 35%,rgba(8,10,15,.2) 53%,#0B0D14 64%)'}}/>
+   <div style={{position:'absolute',right:45,top:70,width:'43%'}}>
+    <Label dark>ПЕРЕЗАПУСК</Label>
+    <div style={{marginTop:100,fontFamily:display,fontSize:74,lineHeight:.92,color:C.white,transform:`translateX(${x}px)`}}>ХВАТИТ<br/><span style={{color:C.lime}}>ОТКЛАДЫВАТЬ.</span></div>
+    <div style={{marginTop:34,width:'100%',height:2,background:C.lime}}/>
+    <div style={{marginTop:24,fontFamily:body,fontSize:22,lineHeight:1.45,color:'#D6D7DB'}}>Менять свою жизнь — не когда-нибудь. Начать с первого шага.</div>
+   </div>
+   <div style={{position:'absolute',left:55,right:55,bottom:72,height:5,background:'#FFFFFF44'}}><div style={{height:5,width:`${Math.min(100,f/186*100)}%`,background:C.lime}}/></div>
+ </AbsoluteFill>;
+};
+
+const Scene05:React.FC=()=>{
+ const f=useCurrentFrame();
+ const s=interpolate(f,[0,20],[.86,1],{extrapolateRight:'clamp',easing:ease});
+ return <AbsoluteFill style={{background:C.paper,overflow:'hidden'}}>
+   <div style={{position:'absolute',inset:0,width:'62%'}}><Video muted from={810} position="50% 40%"/></div>
+   <div style={{position:'absolute',top:0,right:0,bottom:0,width:'38%',background:C.ink,borderLeft:`5px solid ${C.lime}`}}/>
+   <div style={{position:'absolute',top:80,right:35,width:'33%'}}><Label dark>РЕШЕНИЕ</Label></div>
+   <div style={{position:'absolute',right:32,top:420,width:'34%',fontFamily:display,fontSize:76,lineHeight:.9,color:C.white,transform:`scale(${s})`,transformOrigin:'left center'}}>НАЧАТЬ<br/><span style={{color:C.lime}}>ЖИТЬ.</span></div>
+   <div style={{position:'absolute',left:56,bottom:70,right:56,height:5,background:'#FFFFFF66'}}><div style={{height:5,width:`${Math.min(100,f/177*100)}%`,background:C.lime}}/></div>
+ </AbsoluteFill>;
+};
+
+const captions=[
+ {a:40,b:178,t:'ЭТО ПЕРВОЕ ВИДЕО МОЕГО БЛОГА',accent:'ПЕРВОЕ'},
+ {a:198,b:288,t:'Я СНИМАЮ БОЛЬШЕ ДЛЯ СЕБЯ, ЧЕМ ДЛЯ ТЕБЯ',accent:'ДЛЯ СЕБЯ'},
+ {a:323,b:565,t:'Я ХОЧУ ПОOБЕЩАТЬ СЕБЕ И ТЕБЕ',accent:'СЕБЕ И ТЕБЕ'},
+ {a:568,b:746,t:'ПОРА ПОМЕНЯТЬ СВОЮ ЖИЗНЬ',accent:'ПОМЕНЯТЬ'},
+ {a:812,b:930,t:'РЕАЛЬНО НАЧАТЬ ЖИТЬ',accent:'НАЧАТЬ ЖИТЬ'},
+];
+
+const CaptionTrack:React.FC=()=>{
+ const f=useCurrentFrame();
+ const item=captions.find(c=>f>=c.a&&f<=c.b);
+ if(!item)return null;
+ const parts=item.t.split(item.accent);
+ return <div style={{position:'absolute',left:48,right:48,bottom:100,zIndex:50,display:'flex',justifyContent:'center'}}>
+   <div style={{maxWidth:'100%',padding:'15px 22px',borderRadius:10,background:'rgba(5,7,12,.9)',border:'1px solid #FFFFFF44',fontFamily:body,fontSize:29,fontWeight:900,lineHeight:1.18,textAlign:'center',color:C.white,boxShadow:'0 12px 30px #0006'}}>
+    {parts[0]}<span style={{color:C.lime}}>{item.accent}</span>{parts[1]}
+   </div>
  </div>;
 };
 
-const Scene03:React.FC=()=> <AbsoluteFill style={{background:C.paper,color:C.ink,fontFamily:baseFont,overflow:'hidden'}}>
- <TopTag text="ЧТО МЫ СОБИРАЕМ"/>
- <FadeUp delay={2} style={{position:'absolute',top:210,left:64,fontFamily:displayFont,fontSize:76,lineHeight:.95}}>ИДЕЯ → ФОРМАТ → РЕЗУЛЬТАТ</FadeUp>
- <ProductCard n="01" title="ИСТОРИЯ" sub="Смысл и драматургия" left={48} top={510} delay={4}/>
- <ProductCard n="02" title="ДИЗАЙН" sub="Типографика и композиция" left={345} top={650} delay={12}/>
- <ProductCard n="03" title="ДВИЖЕНИЕ" sub="Анимация и ритм" left={642} top={510} delay={20}/>
- <div style={{position:'absolute',bottom:92,left:64,right:64,fontSize:23,fontWeight:900,letterSpacing:'.12em',color:C.orange}}>REELS DIRECTOR / VISUAL STUDY</div>
-</AbsoluteFill>;
-
-const Scene04:React.FC=()=> {
+export const ReferenceRebuild:React.FC=()=>{
  const f=useCurrentFrame();
- return <AbsoluteFill style={{background:C.ink,color:C.white,fontFamily:baseFont,overflow:'hidden'}}>
-  <VideoLayer start={315} end={555} style={{opacity:.25,filter:'blur(3px)'}}/>
-  <AbsoluteFill style={{background:'rgba(12,14,20,.78)'}}/>
-  <TopTag text="СИСТЕМА В РАБОТЕ" dark/>
-  <FadeUp delay={3} style={{position:'absolute',top:260,left:62,right:62,fontFamily:displayFont,fontSize:88,lineHeight:.92}}>НЕ ПРОСТО<br/><span style={{color:C.orange}}>МОНТАЖ.</span><br/>ВИЗУАЛЬНЫЙ ЯЗЫК.</FadeUp>
-  <CirclePortrait from={390} size={390} style={{position:'absolute',right:70,bottom:250}}/>
-  <div style={{position:'absolute',left:65,bottom:330,width:450,borderTop:'2px solid '+C.orange,paddingTop:24,fontSize:24,lineHeight:1.35,color:'#E7E3DC'}}>Каждый элемент работает на одну мысль. Ничего случайного.</div>
-  <div style={{position:'absolute',bottom:95,left:65,right:65,height:5,background:'#FFFFFF44'}}><div style={{height:5,width:`${Math.min(100,f/240*100)}%`,background:C.orange}}/></div>
+ return <AbsoluteFill style={{background:C.ink}}>
+   <OffthreadVideo src={staticFile('source.mp4')} startFrom={0} endAt={936} muted={false} volume={1} style={{position:'absolute',width:1,height:1,opacity:0}}/>
+   <Sequence from={0} durationInFrames={186}><Scene01/></Sequence>
+   <Sequence from={186} durationInFrames={132}><Scene02/></Sequence>
+   <Sequence from={318} durationInFrames={246}><Scene03/></Sequence>
+   <Sequence from={564} durationInFrames={246}><Scene04/></Sequence>
+   <Sequence from={810} durationInFrames={126}><Scene05/></Sequence>
+   <CaptionTrack/>
+   <div style={{position:'absolute',top:0,left:0,height:5,width:`${Math.min(100,f/936*100)}%`,background:C.lime,zIndex:80}}/>
  </AbsoluteFill>;
 };
-
-const Scene05:React.FC=()=> {
- const f=useCurrentFrame();
- const rise=interpolate(f,[0,22],[60,0],{extrapolateRight:'clamp',easing:ease});
- return <AbsoluteFill style={{background:C.paper,color:C.ink,fontFamily:baseFont,overflow:'hidden'}}>
-  <TopTag text="ПЛАН ДЕЙСТВИЙ"/>
-  <FadeUp delay={4} style={{position:'absolute',top:220,left:64,fontFamily:displayFont,fontSize:92,lineHeight:.9}}>НЕ КОГДА-НИБУДЬ.<br/><span style={{color:C.orange}}>СЕЙЧАС.</span></FadeUp>
-  <div style={{position:'absolute',top:640,left:60,right:60,transform:`translateY(${rise}px)`}}>
-   {['РАЗОБРАТЬ РЕФЕРЕНС','ПОВТОРИТЬ КОМПОЗИЦИЮ','СОБРАТЬ СВОЙ СТИЛЬ'].map((s,i)=><div key={s} style={{height:145,marginBottom:22,background:C.white,border:'1px solid '+C.line,borderRadius:12,display:'flex',alignItems:'center',padding:'0 32px',gap:28}}><span style={{fontSize:25,color:C.orange,fontWeight:900}}>0{i+1}</span><span style={{fontFamily:displayFont,fontSize:43}}>{s}</span><span style={{marginLeft:'auto',fontSize:38,color:C.orange}}>↗</span></div>)}
-  </div>
-  <CirclePortrait from={690} size={320} style={{position:'absolute',bottom:110,right:70}}/>
- </AbsoluteFill>;
-};
-
-export const ReferenceRebuild:React.FC=()=> <AbsoluteFill>
- <Sequence from={0} durationInFrames={105}><Scene01/></Sequence>
- <Sequence from={105} durationInFrames={105}><Scene02/></Sequence>
- <Sequence from={210} durationInFrames={105}><Scene03/></Sequence>
- <Sequence from={315} durationInFrames={240}><Scene04/></Sequence>
- <Sequence from={555} durationInFrames={450}><Scene05/></Sequence>
-</AbsoluteFill>;
