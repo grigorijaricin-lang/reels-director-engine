@@ -24,20 +24,14 @@ jobs:
         run: npm install
       - name: Prepare Remotion browser
         run: npx remotion browser ensure
-      - name: Diagnose HyperFrames
-        run: npx hyperframes doctor
-      - name: Render Remotion benchmark
-        run: npm run render:remotion
+      - name: Render Motion Showcase 01
+        run: npm run render:showcase
       - name: Render typography specimen
         run: npm run render:typography
-      - name: Lint HyperFrames composition
-        run: npm run lint:hyperframes
-      - name: Render HyperFrames
-        run: npm run render:hyperframes
       - name: Upload MP4 artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: reels-director-ab-benchmark
+          name: reels-director-motion-showcase-01
           path: out/*.mp4
           if-no-files-found: error
           retention-days: 7
