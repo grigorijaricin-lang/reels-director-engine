@@ -5,10 +5,15 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render:remotion": "remotion render src/index.ts Benchmark out/remotion-benchmark.mp4",
+    "render:typography": "remotion render src/index.ts TypographyTest out/typography-test.mp4",
     "render:hyperframes": "hyperframes render -c ./hyperframes/index.html -o ./out/hyperframes-benchmark.mp4",
     "lint:hyperframes": "hyperframes lint ./hyperframes/index.html --json"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/inter": "^5.2.6",
+    "@fontsource/manrope": "^5.2.6",
+    "@fontsource/oswald": "^5.2.6",
     "@remotion/cli": "4.0.548",
     "remotion": "4.0.548",
     "react": "19.0.0",
