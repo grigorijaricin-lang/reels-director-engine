@@ -1,7 +1,49 @@
 {
   "version": 1,
   "policy": "Only reviewed assets with explicit source and license metadata may be used in rendered videos.",
-  "fonts": [],
+  "fonts": [
+    {
+      "family": "Manrope",
+      "package": "@fontsource/manrope",
+      "weights": [
+        800
+      ],
+      "license": "SIL Open Font License 1.1",
+      "role": "display-headlines",
+      "status": "dependency-added; render-verification-pending"
+    },
+    {
+      "family": "Oswald",
+      "package": "@fontsource/oswald",
+      "weights": [
+        700
+      ],
+      "license": "SIL Open Font License 1.1",
+      "role": "condensed-headlines",
+      "status": "dependency-added; render-verification-pending"
+    },
+    {
+      "family": "Inter",
+      "package": "@fontsource/inter",
+      "weights": [
+        600,
+        700
+      ],
+      "license": "SIL Open Font License 1.1",
+      "role": "subtitles-and-ui",
+      "status": "dependency-added; render-verification-pending"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "package": "@fontsource/ibm-plex-mono",
+      "weights": [
+        500
+      ],
+      "license": "SIL Open Font License 1.1",
+      "role": "technical-labels",
+      "status": "dependency-added; render-verification-pending"
+    }
+  ],
   "soundEffects": [],
   "music": [],
   "textures": [],
