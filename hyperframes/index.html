@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REELS DIRECTOR — HyperFrames benchmark</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#090B12;color:#F6F4EF;font-family:Arial,Helvetica,sans-serif}
+.scene{position:absolute;inset:0;padding:88px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.kicker{font-size:24px;font-weight:800;letter-spacing:.22em;color:#C8FF38}
+.big{font-size:154px;font-weight:950;letter-spacing:-.075em;line-height:.86}
+.muted{color:#A5A9B4}.lime{color:#C8FF38}
+.reveal{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slide{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:translateX(0)}}
+#s1{animation:scene1 10s linear both}
+#s2{animation:scene2 10s linear both}
+#s3{animation:scene3 10s linear both}
+#s4{animation:scene4 10s linear both}
+@keyframes scene1{0%,24.99%{opacity:1}25%,100%{opacity:0}}
+@keyframes scene2{0%,24.99%{opacity:0}25%,49.99%{opacity:1}50%,100%{opacity:0}}
+@keyframes scene3{0%,49.99%{opacity:0}50%,74.99%{opacity:1}75%,100%{opacity:0}}
+@keyframes scene4{0%,74.99%{opacity:0}75%,100%{opacity:1}}
+.card{display:flex;align-items:center;gap:24px;padding:30px 24px;margin-bottom:18px;border:1px solid #52586A;background:#171D2A}
+.bar{height:18px;background:#303747;border-radius:20px;margin-top:72px;overflow:hidden}
+.bar>i{display:block;height:100%;width:87%;background:#C8FF38;border-radius:20px;transform-origin:left;animation:fill 1.8s .2s both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<section class="scene" id="s1">
+<div class="kicker">REELS DIRECTOR / MOTION TEST</div>
+<div style="overflow:hidden;margin-top:54px"><div class="big" style="animation:slide .9s .15s both">MAKE</div></div>
+<div class="big lime reveal" style="animation-delay:.45s">IT MATTER.</div>
+<div class="muted reveal" style="font-size:27px;letter-spacing:.12em;margin-top:52px;animation-delay:.8s">A STRONG IDEA DESERVES A STRONG FRAME.</div>
+</section>
+<section class="scene" id="s2">
+<div class="kicker">THE ATTENTION ECONOMY</div>
+<div style="font-size:340px;font-weight:950;letter-spacing:-.09em;line-height:1;margin-top:24px">87<span class="lime" style="font-size:116px">%</span></div>
+<div class="reveal" style="font-size:48px;font-weight:850;line-height:1.04;animation-delay:.35s">THE FIRST SECOND<br>SETS THE TONE.</div>
+<div class="bar"><i></i></div>
+<div class="muted" style="display:flex;justify-content:space-between;font-size:22px;margin-top:16px"><span>HOOK STRENGTH</span><span>0—100</span></div>
+</section>
+<section class="scene" id="s3" style="background:#111322">
+<div class="kicker">THE CREATIVE SYSTEM</div>
+<div style="font-size:100px;font-weight:950;letter-spacing:-.07em;line-height:.9;margin:32px 0 62px">THINK IN<br><span class="lime">SEQUENCES.</span></div>
+<div class="card reveal" style="animation-delay:.1s"><b class="lime" style="font-size:25px">01</b><div style="flex:1"><b style="font-size:36px">STORY</b><div class="muted" style="font-size:23px;margin-top:6px">One clear message</div></div><b class="lime" style="font-size:42px">↗</b></div>
+<div class="card reveal" style="animation-delay:.3s"><b class="lime" style="font-size:25px">02</b><div style="flex:1"><b style="font-size:36px">DESIGN</b><div class="muted" style="font-size:23px;margin-top:6px">A visual system</div></div><b class="lime" style="font-size:42px">↗</b></div>
+<div class="card reveal" style="animation-delay:.5s"><b class="lime" style="font-size:25px">03</b><div style="flex:1"><b style="font-size:36px">MOTION</b><div class="muted" style="font-size:23px;margin-top:6px">Purposeful movement</div></div><b class="lime" style="font-size:42px">↗</b></div>
+</section>
+<section class="scene" id="s4" style="background:#C8FF38;color:#090B12">
+<div class="reveal">
+<div style="font-size:25px;font-weight:900;letter-spacing:.24em">MAKE YOUR NEXT FRAME COUNT</div>
+<div style="font-size:156px;font-weight:950;letter-spacing:-.08em;line-height:.82;margin-top:42px">CREATE<br>IMPACT.</div>
+<div style="font-size:26px;font-weight:850;letter-spacing:.12em;margin-top:72px">REELS DIRECTOR / ENGINE BENCHMARK</div>
+</div>
+</section>
+</body></html>
