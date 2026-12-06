@@ -20,7 +20,7 @@ const FadeUp: React.FC<{children:React.ReactNode; delay?:number; style?:React.CS
 };
 
 const VideoLayer: React.FC<{start:number;end:number;style?:React.CSSProperties; muted?:boolean}> = ({start,end,style,muted=true}) => (
-  <OffthreadVideo src={staticFile('source.mp4')} startFrom={start} endAt={end} muted={muted} style={{width:'100%',height:'100%',objectFit:'cover',...style}} />
+  <OffthreadVideo src={staticFile('source.mp4')} startFrom={start} endAt={end} loop muted={muted} style={{width:'100%',height:'100%',objectFit:'cover',...style}} />
 );
 
 const TopTag:React.FC<{text:string;dark?:boolean}> = ({text,dark=false}) => <div style={{position:'absolute',top:64,left:64,right:64,height:66,borderRadius:12,background:dark?C.ink:C.white,color:dark?C.white:C.ink,border:'1px solid '+(dark?'#777':'#252525'),display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 24px',fontFamily:baseFont,fontWeight:900,fontSize:23,letterSpacing:'.06em',zIndex:5}}><span>{text}</span><span style={{color:C.orange}}>REELS / 01</span></div>;
